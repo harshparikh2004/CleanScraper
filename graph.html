@@ -1,0 +1,127 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 450px;
+                 background-color: #0F172A;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#EC4899", "font": {"color": "white"}, "id": "www.marvel.com", "label": "www.marvel.com", "shape": "dot", "size": 25, "title": "Target Root"}, {"color": "#3B82F6", "font": {"color": "white"}, "id": "https://www.marvel.com/comics/issue/123401/runaways_2025_5", "label": "runaways_2025_5", "shape": "dot", "size": 15, "title": "https://www.marvel.com/comics/issue/123401/runaways_2025_5"}, {"color": "#3B82F6", "font": {"color": "white"}, "id": "https://www.marvel.com/comics/issue/127644/mortal_thor_2025_3", "label": "mortal_thor_202..", "shape": "dot", "size": 15, "title": "https://www.marvel.com/comics/issue/127644/mortal_thor_2025_3"}, {"color": "#3B82F6", "font": {"color": "white"}, "id": "https://www.marvel.com/articles/comics/doorman-infinity-comic-cody-ziglar-julian-shaw-announcement", "label": "doorman-infinit..", "shape": "dot", "size": 15, "title": "https://www.marvel.com/articles/comics/doorman-infinity-comic-cody-ziglar-julian-shaw-announcement"}, {"color": "#3B82F6", "font": {"color": "white"}, "id": "https://www.marvel.com/comics/issue/132785/marvel_rivals_king_in_black_2025_1", "label": "marvel_rivals_k..", "shape": "dot", "size": 15, "title": "https://www.marvel.com/comics/issue/132785/marvel_rivals_king_in_black_2025_1"}, {"color": "#3B82F6", "font": {"color": "white"}, "id": "https://www.marvel.com/comics/issue/127594/avengers_2023_35", "label": "avengers_2023_3..", "shape": "dot", "size": 15, "title": "https://www.marvel.com/comics/issue/127594/avengers_2023_35"}, {"color": "#3B82F6", "font": {"color": "white"}, "id": "https://www.marvel.com/comics/issue/130723/planet_of_the_apes_vs_fantastic_four_2026_1", "label": "planet_of_the_a..", "shape": "dot", "size": 15, "title": "https://www.marvel.com/comics/issue/130723/planet_of_the_apes_vs_fantastic_four_2026_1"}, {"color": "#3B82F6", "font": {"color": "white"}, "id": "https://www.marvel.com/articles/comics/mcfarlane-toys-marvel-unlimited-collaboration-todd-mcfarlane-interview", "label": "mcfarlane-toys-..", "shape": "dot", "size": 15, "title": "https://www.marvel.com/articles/comics/mcfarlane-toys-marvel-unlimited-collaboration-todd-mcfarlane-interview"}, {"color": "#3B82F6", "font": {"color": "white"}, "id": "https://www.marvel.com/comics/issue/123260/star_wars_boba_fett_-_black_white_red_2025_2", "label": "star_wars_boba_..", "shape": "dot", "size": 15, "title": "https://www.marvel.com/comics/issue/123260/star_wars_boba_fett_-_black_white_red_2025_2"}, {"color": "#3B82F6", "font": {"color": "white"}, "id": "https://www.marvel.com/comics/issue/130678/ultimate_wolverine_2025_14", "label": "ultimate_wolver..", "shape": "dot", "size": 15, "title": "https://www.marvel.com/comics/issue/130678/ultimate_wolverine_2025_14"}, {"color": "#3B82F6", "font": {"color": "white"}, "id": "https://www.marvel.com/comics/issue/129210/all-new_spider-gwen_the_ghost-spider_2025_3", "label": "all-new_spider-..", "shape": "dot", "size": 15, "title": "https://www.marvel.com/comics/issue/129210/all-new_spider-gwen_the_ghost-spider_2025_3"}, {"color": "#3B82F6", "font": {"color": "white"}, "id": "https://www.marvel.com/comics/issue/119363/the_amazing_spider-man_2025_21", "label": "the_amazing_spi..", "shape": "dot", "size": 15, "title": "https://www.marvel.com/comics/issue/119363/the_amazing_spider-man_2025_21"}, {"color": "#3B82F6", "font": {"color": "white"}, "id": "https://www.marvel.com/comics/issue/130536/cloak_or_dagger_2025_1", "label": "cloak_or_dagger..", "shape": "dot", "size": 15, "title": "https://www.marvel.com/comics/issue/130536/cloak_or_dagger_2025_1"}, {"color": "#3B82F6", "font": {"color": "white"}, "id": "https://www.marvel.com/comics/issue/129646/all-new_spider-gwen_the_ghost-spider_2025_7", "label": "all-new_spider-..", "shape": "dot", "size": 15, "title": "https://www.marvel.com/comics/issue/129646/all-new_spider-gwen_the_ghost-spider_2025_7"}, {"color": "#3B82F6", "font": {"color": "white"}, "id": "https://www.marvel.com/articles/comics/alias-red-band-1-preview-jessica-jones-makes-unlikely-alliance-typhoid-mary", "label": "alias-red-band-..", "shape": "dot", "size": 15, "title": "https://www.marvel.com/articles/comics/alias-red-band-1-preview-jessica-jones-makes-unlikely-alliance-typhoid-mary"}, {"color": "#3B82F6", "font": {"color": "white"}, "id": "https://www.marvel.com/comics/issue/126684/black_cat_2025_3", "label": "black_cat_2025_..", "shape": "dot", "size": 15, "title": "https://www.marvel.com/comics/issue/126684/black_cat_2025_3"}, {"color": "#3B82F6", "font": {"color": "white"}, "id": "https://www.marvel.com/comics/issue/122236/star_wars_doctor_aphra_-_chaos_agent_2025_5", "label": "star_wars_docto..", "shape": "dot", "size": 15, "title": "https://www.marvel.com/comics/issue/122236/star_wars_doctor_aphra_-_chaos_agent_2025_5"}, {"color": "#3B82F6", "font": {"color": "white"}, "id": "https://www.marvel.com/comics/issue/129225/ultimate_endgame_2025_2", "label": "ultimate_endgam..", "shape": "dot", "size": 15, "title": "https://www.marvel.com/comics/issue/129225/ultimate_endgame_2025_2"}, {"color": "#3B82F6", "font": {"color": "white"}, "id": "https://www.marvel.com/comics/issue/127660/uncanny_x-men_2024_23", "label": "uncanny_x-men_2..", "shape": "dot", "size": 15, "title": "https://www.marvel.com/comics/issue/127660/uncanny_x-men_2024_23"}, {"color": "#3B82F6", "font": {"color": "white"}, "id": "https://www.marvel.com/comics/issue/126925/spirits_of_violence_2025_5", "label": "spirits_of_viol..", "shape": "dot", "size": 15, "title": "https://www.marvel.com/comics/issue/126925/spirits_of_violence_2025_5"}, {"color": "#3B82F6", "font": {"color": "white"}, "id": "https://www.marvel.com/articles/comics/deapool-april-pools-day-new-outrageous-one-shot-variant-covers", "label": "deapool-april-p..", "shape": "dot", "size": 15, "title": "https://www.marvel.com/articles/comics/deapool-april-pools-day-new-outrageous-one-shot-variant-covers"}, {"color": "#3B82F6", "font": {"color": "white"}, "id": "https://www.marvel.com/articles/tv-shows/trevor-slattery-official-mcu-watch-guide", "label": "trevor-slattery..", "shape": "dot", "size": 15, "title": "https://www.marvel.com/articles/tv-shows/trevor-slattery-official-mcu-watch-guide"}, {"color": "#3B82F6", "font": {"color": "white"}, "id": "https://www.marvel.com/articles/tv-shows/daredevil-born-again-season-2-trailer", "label": "daredevil-born-..", "shape": "dot", "size": 15, "title": "https://www.marvel.com/articles/tv-shows/daredevil-born-again-season-2-trailer"}, {"color": "#3B82F6", "font": {"color": "white"}, "id": "https://www.marvel.com/comics/issue/115303/nova_centurion_2025_4", "label": "nova_centurion_..", "shape": "dot", "size": 15, "title": "https://www.marvel.com/comics/issue/115303/nova_centurion_2025_4"}, {"color": "#3B82F6", "font": {"color": "white"}, "id": "https://www.marvel.com/articles/comics/damage-control-comics-history-dodc-mcu-appearances", "label": "damage-control-..", "shape": "dot", "size": 15, "title": "https://www.marvel.com/articles/comics/damage-control-comics-history-dodc-mcu-appearances"}, {"color": "#3B82F6", "font": {"color": "white"}, "id": "https://www.marvel.com/comics/issue/130584/x-vengers_2025_1", "label": "x-vengers_2025_..", "shape": "dot", "size": 15, "title": "https://www.marvel.com/comics/issue/130584/x-vengers_2025_1"}, {"color": "#3B82F6", "font": {"color": "white"}, "id": "https://www.marvel.com/articles/comics/amazing-spider-man-venom-death-spiral-body-count-1-newest-spidey-super-villain-torment-connecting-covers", "label": "amazing-spider-..", "shape": "dot", "size": 15, "title": "https://www.marvel.com/articles/comics/amazing-spider-man-venom-death-spiral-body-count-1-newest-spidey-super-villain-torment-connecting-covers"}, {"color": "#3B82F6", "font": {"color": "white"}, "id": "https://www.marvel.com/comics/issue/128003/emma_frost_the_white_queen_2025_5", "label": "emma_frost_the_..", "shape": "dot", "size": 15, "title": "https://www.marvel.com/comics/issue/128003/emma_frost_the_white_queen_2025_5"}, {"color": "#3B82F6", "font": {"color": "white"}, "id": "https://www.marvel.com/articles/tv-shows/marvel-television-wonder-man-ben-kingsley-trevor-slattery-interview", "label": "marvel-televisi..", "shape": "dot", "size": 15, "title": "https://www.marvel.com/articles/tv-shows/marvel-television-wonder-man-ben-kingsley-trevor-slattery-interview"}, {"color": "#3B82F6", "font": {"color": "white"}, "id": "https://www.marvel.com/comics/issue/127811/wolverine_2024_15", "label": "wolverine_2024_..", "shape": "dot", "size": 15, "title": "https://www.marvel.com/comics/issue/127811/wolverine_2024_15"}, {"color": "#3B82F6", "font": {"color": "white"}, "id": "https://www.marvel.com/comics/issue/122191/imperial_2025_4", "label": "imperial_2025_4", "shape": "dot", "size": 15, "title": "https://www.marvel.com/comics/issue/122191/imperial_2025_4"}]);
+                  edges = new vis.DataSet([{"color": "rgba(148, 163, 184, 0.2)", "from": "www.marvel.com", "to": "https://www.marvel.com/comics/issue/123401/runaways_2025_5", "width": 1}, {"color": "rgba(148, 163, 184, 0.2)", "from": "www.marvel.com", "to": "https://www.marvel.com/comics/issue/127644/mortal_thor_2025_3", "width": 1}, {"color": "rgba(148, 163, 184, 0.2)", "from": "www.marvel.com", "to": "https://www.marvel.com/articles/comics/doorman-infinity-comic-cody-ziglar-julian-shaw-announcement", "width": 1}, {"color": "rgba(148, 163, 184, 0.2)", "from": "www.marvel.com", "to": "https://www.marvel.com/comics/issue/132785/marvel_rivals_king_in_black_2025_1", "width": 1}, {"color": "rgba(148, 163, 184, 0.2)", "from": "www.marvel.com", "to": "https://www.marvel.com/comics/issue/127594/avengers_2023_35", "width": 1}, {"color": "rgba(148, 163, 184, 0.2)", "from": "www.marvel.com", "to": "https://www.marvel.com/comics/issue/130723/planet_of_the_apes_vs_fantastic_four_2026_1", "width": 1}, {"color": "rgba(148, 163, 184, 0.2)", "from": "www.marvel.com", "to": "https://www.marvel.com/articles/comics/mcfarlane-toys-marvel-unlimited-collaboration-todd-mcfarlane-interview", "width": 1}, {"color": "rgba(148, 163, 184, 0.2)", "from": "www.marvel.com", "to": "https://www.marvel.com/comics/issue/123260/star_wars_boba_fett_-_black_white_red_2025_2", "width": 1}, {"color": "rgba(148, 163, 184, 0.2)", "from": "www.marvel.com", "to": "https://www.marvel.com/comics/issue/130678/ultimate_wolverine_2025_14", "width": 1}, {"color": "rgba(148, 163, 184, 0.2)", "from": "www.marvel.com", "to": "https://www.marvel.com/comics/issue/129210/all-new_spider-gwen_the_ghost-spider_2025_3", "width": 1}, {"color": "rgba(148, 163, 184, 0.2)", "from": "www.marvel.com", "to": "https://www.marvel.com/comics/issue/119363/the_amazing_spider-man_2025_21", "width": 1}, {"color": "rgba(148, 163, 184, 0.2)", "from": "www.marvel.com", "to": "https://www.marvel.com/comics/issue/130536/cloak_or_dagger_2025_1", "width": 1}, {"color": "rgba(148, 163, 184, 0.2)", "from": "www.marvel.com", "to": "https://www.marvel.com/comics/issue/129646/all-new_spider-gwen_the_ghost-spider_2025_7", "width": 1}, {"color": "rgba(148, 163, 184, 0.2)", "from": "www.marvel.com", "to": "https://www.marvel.com/articles/comics/alias-red-band-1-preview-jessica-jones-makes-unlikely-alliance-typhoid-mary", "width": 1}, {"color": "rgba(148, 163, 184, 0.2)", "from": "www.marvel.com", "to": "https://www.marvel.com/comics/issue/126684/black_cat_2025_3", "width": 1}, {"color": "rgba(148, 163, 184, 0.2)", "from": "www.marvel.com", "to": "https://www.marvel.com/comics/issue/122236/star_wars_doctor_aphra_-_chaos_agent_2025_5", "width": 1}, {"color": "rgba(148, 163, 184, 0.2)", "from": "www.marvel.com", "to": "https://www.marvel.com/comics/issue/129225/ultimate_endgame_2025_2", "width": 1}, {"color": "rgba(148, 163, 184, 0.2)", "from": "www.marvel.com", "to": "https://www.marvel.com/comics/issue/127660/uncanny_x-men_2024_23", "width": 1}, {"color": "rgba(148, 163, 184, 0.2)", "from": "www.marvel.com", "to": "https://www.marvel.com/comics/issue/126925/spirits_of_violence_2025_5", "width": 1}, {"color": "rgba(148, 163, 184, 0.2)", "from": "www.marvel.com", "to": "https://www.marvel.com/articles/comics/deapool-april-pools-day-new-outrageous-one-shot-variant-covers", "width": 1}, {"color": "rgba(148, 163, 184, 0.2)", "from": "www.marvel.com", "to": "https://www.marvel.com/articles/tv-shows/trevor-slattery-official-mcu-watch-guide", "width": 1}, {"color": "rgba(148, 163, 184, 0.2)", "from": "www.marvel.com", "to": "https://www.marvel.com/articles/tv-shows/daredevil-born-again-season-2-trailer", "width": 1}, {"color": "rgba(148, 163, 184, 0.2)", "from": "www.marvel.com", "to": "https://www.marvel.com/comics/issue/115303/nova_centurion_2025_4", "width": 1}, {"color": "rgba(148, 163, 184, 0.2)", "from": "www.marvel.com", "to": "https://www.marvel.com/articles/comics/damage-control-comics-history-dodc-mcu-appearances", "width": 1}, {"color": "rgba(148, 163, 184, 0.2)", "from": "www.marvel.com", "to": "https://www.marvel.com/comics/issue/130584/x-vengers_2025_1", "width": 1}, {"color": "rgba(148, 163, 184, 0.2)", "from": "www.marvel.com", "to": "https://www.marvel.com/articles/comics/amazing-spider-man-venom-death-spiral-body-count-1-newest-spidey-super-villain-torment-connecting-covers", "width": 1}, {"color": "rgba(148, 163, 184, 0.2)", "from": "www.marvel.com", "to": "https://www.marvel.com/comics/issue/128003/emma_frost_the_white_queen_2025_5", "width": 1}, {"color": "rgba(148, 163, 184, 0.2)", "from": "www.marvel.com", "to": "https://www.marvel.com/articles/tv-shows/marvel-television-wonder-man-ben-kingsley-trevor-slattery-interview", "width": 1}, {"color": "rgba(148, 163, 184, 0.2)", "from": "www.marvel.com", "to": "https://www.marvel.com/comics/issue/127811/wolverine_2024_15", "width": 1}, {"color": "rgba(148, 163, 184, 0.2)", "from": "www.marvel.com", "to": "https://www.marvel.com/comics/issue/122191/imperial_2025_4", "width": 1}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {"nodes": {"font": {"size": 14, "face": "PlusJakartaSans"}, "borderWidth": 2}, "edges": {"color": {"inherit": true}, "smooth": false}, "physics": {"forceAtlas2Based": {"gravitationalConstant": -50, "centralGravity": 0.01, "springLength": 100, "springConstant": 0.08}, "maxVelocity": 50, "solver": "forceAtlas2Based", "timestep": 0.35, "stabilization": {"enabled": true}}};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>
